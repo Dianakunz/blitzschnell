@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Blitzschnell – Version 2.0.1 – Stand 02.11.2026 -->
+<!-- Blitzschnell – Version 2.1.0 – Stand 30.12.2026 -->
 <html lang="de">
 <head>
 <meta charset="utf-8">
@@ -179,7 +179,7 @@ body.noscroll{overflow:hidden}
 <nav><div class="in" id="nav"></div></nav>
 
 <script>
-const VERSION = "2.0.1";  /* Versionsnummer auch oben in Zeile 2 anpassen */
+const VERSION = "2.1.0";  /* Versionsnummer auch oben in Zeile 2 anpassen */
 const LOGO = '<svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#1d2230"/><path d="M150 168h44l22-34h80l22 34h44a36 36 0 0 1 36 36v150a36 36 0 0 1-36 36H150a36 36 0 0 1-36-36V204a36 36 0 0 1 36-36z" fill="#f2f2f2"/><circle cx="256" cy="280" r="78" fill="#1d2230"/><circle cx="256" cy="280" r="56" fill="#3b4256"/><circle cx="234" cy="258" r="14" fill="#f2f2f2" opacity="0.55"/><rect x="146" y="196" width="36" height="20" rx="6" fill="#1d2230"/><path d="M352 52 300 150h40l-22 78 74-108h-44l30-68z" fill="#ffc21a" stroke="#1d2230" stroke-width="10" stroke-linejoin="round"/></svg>';
 
 /* ---------- Symbole ---------- */
@@ -655,19 +655,26 @@ const CARDS = [
     intro:"Leuchtende Spuren am Nachthimmel: Stativ, manueller Fokus und ein paar Sekunden Belichtung.",
     recipe:[
       ["Modus","M (oder BULB)"],
-      ["Belichtungszeit","2–6 s, beim Finale kürzer"],
-      ["Blende","f/8–11"],
+      ["Belichtungszeit",""],
+      ["Blende",""],
       ["ISO","100–200"],
-      ["Fokus","manuell, auf die erste Rakete oder ein Gebäude in gleicher Entfernung"],
-      ["Antrieb","Fernauslöser bzw. Handy-App, sonst Einzelbild"],
-      ["Brennweite","Weitwinkel bis Normal"],
+      ["Fokus",""],
+      ["Antrieb","Fernauslöser bzw. Handy-App, sonst 2-s-Selbstauslöser"],
+      ["Brennweite",""],
       ["Format","RAW + JPEG"],
       ["Stabilisator","auf dem Stativ aus"]
     ],
-    tips:["Ein Feuerwerk ist hell genug für niedrige ISO und kleine Blende. Werden die Spuren weiß statt farbig, Blende weiter schließen.","Beim Start einer Rakete auslösen und offen lassen, bis sie verglüht (2–4 s).","Beim großen Finale, wenn viel gleichzeitig explodiert, kürzer belichten oder f/16 nehmen.","Einen Vordergrund mit einplanen (Silhouette von Gebäuden, Wasser) und den Platz früh sichern – mit dem Wind im Rücken, damit der Rauch nicht vor das Feuerwerk zieht.","Blitz aus – er reicht nicht bis zum Himmel."],
-    errors:["Unscharf, weil der Autofokus im Dunkeln sucht → vorher manuell fokussieren und nicht mehr anfassen.","Überbelichtet beim Finale → kürzer oder Blende zu.","Zu eng gewählter Ausschnitt → Spuren abgeschnitten."],
+    variants:[
+      {name:"Veranstaltung",set:{"Belichtungszeit":"2–6 s, beim Finale kürzer","Blende":"f/8–11","Fokus":"manuell, auf die erste Rakete oder ein Gebäude in gleicher Entfernung","Brennweite":"Weitwinkel bis Normal"},
+       tips:["Beim großen Finale, wenn viel gleichzeitig explodiert, kürzer belichten oder f/16 nehmen.","Rechtzeitig da sein: Der Platz mit freier Sicht und Wind von hinten ist schnell weg."],
+       tryit:"Abwechselnd mit 2 s und 6 s belichten. Welche Zeit zeigt die Spuren am schönsten?"},
+      {name:"Silvester",set:{"Belichtungszeit":"2–8 s für einzelne Raketen, 10–20 s für viele gleichzeitig","Blende":"f/8–11, bei langen Zeiten f/11–13","Fokus":"manuell: vorher per AF auf ein weit entferntes Licht, dann auf MF und nicht mehr anfassen","Brennweite":"Weitwinkel, lieber zu weit als zu eng"},
+       tips:["Unterschiedliche Entfernungen sind kein Problem: Bei Fokus auf ein weit entferntes Licht, kurzer Brennweite und f/8 ist alles ab wenigen Metern scharf – bei 18 mm an APS-C etwa ab 2 m, bei 35 mm etwa ab 8 m. Nur nicht stark heranzoomen.","Nicht einfach auf die ∞-Markierung drehen: Viele Objektive lassen sich über unendlich hinausdrehen. Mit Fokuslupe oder Peaking kontrollieren und den Fokusring mit Klebeband sichern.","Weil niemand weiß, wo die nächste Rakete steigt: großer Ausschnitt, später zuschneiden.","Rauch ist der größte Feind: Nach 10–15 Minuten hängt oft eine Wolke über dem Ort. Die ersten Minuten nach Mitternacht nutzen und so stehen, dass der Wind von hinten oder von der Seite kommt.","Ein erhöhter Standort mit Überblick (Hügel, Feldrand, Fenster im Obergeschoss) ist ideal – zwischen Häusern auf der Straße wird es schwierig.","Durchs Fenster: Zimmerlicht aus und das Objektiv direkt an die Scheibe halten, sonst spiegelt das Glas.","Vor Mitternacht an den ersten Raketen Fokus und Belichtung testen.","Bei Kälte hält der Akku kürzer – Ersatzakku in der Jackentasche warm halten. Abstand halten zu Leuten, die selbst zünden."],
+       tryit:"Kurz nach Mitternacht abwechselnd 5 s und 15 s belichten. Wann wirkt das Bild voller, wann ruhiger?"}
+    ],
+    tips:["Ein Feuerwerk ist hell genug für niedrige ISO und kleine Blende. Werden die Spuren weiß statt farbig, Blende weiter schließen.","Beim Start einer Rakete auslösen und offen lassen, bis sie verglüht (2–4 s).","Einen Vordergrund mit einplanen, z. B. die Silhouette von Gebäuden, Bäumen oder Wasser."],
+    errors:["Unscharf, weil der Autofokus im Dunkeln sucht → vorher manuell fokussieren und nicht mehr anfassen.","Überbelichtet beim Finale → kürzer oder Blende zu.","Zu eng gewählter Ausschnitt → Spuren abgeschnitten.","Raketen verschwinden im Rauch → früh fotografieren, Standort mit Wind von hinten wählen.","Nach jedem Bild lange Pause → Langzeit-Rauschminderung ausschalten."],
     sony:["[BULB]: im M-Modus die Zeit über 30\" hinaus drehen – die Kamera belichtet, solange der Auslöser gedrückt ist (am besten mit Fernauslöser).","[Langzeit-RM] (je nach Modell auch [Langzeitbel.-RM]) ausschalten, sonst wartet die Kamera nach jedem Bild."],
-    tryit:"Abwechselnd mit 2 s und 6 s belichten. Welche Zeit zeigt die Spuren am schönsten?",
     see:[["karte","lichtspuren","Lichtspuren"],["karte","blaue-stunde","Blaue Stunde"],["grund","fokus","Fokus und Autofokus"]]
   },
   {
